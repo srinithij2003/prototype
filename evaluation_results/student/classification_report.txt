@@ -1,0 +1,33 @@
+                            precision    recall  f1-score   support
+
+       ARISTOLOCHIA_INDICA     0.8966    1.0000    0.9455        26
+       CATHARANTHUS_ROSEUS     0.9600    0.9600    0.9600        25
+  CHAMAECOUSTUS_CUSPIDATUS     0.8077    1.0000    0.8936        21
+                CINNAMOMUM     0.9032    0.8750    0.8889        32
+         COLEUS_AMBOINICUS     0.9444    1.0000    0.9714        17
+      ELETTERIA_CARDAMOMUM     0.9524    1.0000    0.9756        20
+ELEPHARIS_MADERAS_PATEUSIS     1.0000    0.9118    0.9538        34
+          FICUS_AURICULATA     0.9048    0.9500    0.9268        20
+         JUSTICIA_ADHATODA     0.8621    0.8065    0.8333        31
+             MIMOSA_PUDICA     0.9545    0.9545    0.9545        22
+        MYRISTICA_FRAGRANS     0.8846    0.7667    0.8214        30
+     ORTHOSIPHON_ARISTATUS     0.6800    0.8947    0.7727        19
+                    PERSEA     1.0000    0.8333    0.9091        24
+               PIPER_BETLE     0.7500    0.8750    0.8077        24
+              PIPER_LONGUM     0.9091    0.7143    0.8000        28
+       SYZYGIUM_AROMATICUM     0.9091    0.9524    0.9302        21
+      TERMINALIA_BELLIRICA     1.0000    0.9355    0.9667        31
+
+                  accuracy                         0.8988       425
+                 macro avg     0.9011    0.9076    0.9007       425
+              weighted avg     0.9061    0.8988    0.8989       425
+
+============================================================
+ADDITIONAL METRICS
+============================================================
+Overall Accuracy: 0.8988
+Mean Class Accuracy: 0.9076
+Macro F1: 0.9007
+ROC-AUC (Macro): 0.9870
+Expected Calibration Error: 0.3980
+Maximum Calibration Error: 0.4250

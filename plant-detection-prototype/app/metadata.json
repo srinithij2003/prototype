@@ -1,0 +1,274 @@
+{
+    "ARISTOLOCHIA_INDICA": {
+        "scientific_name": "Aristolochia indica",
+        "tamil_name": "Eswara Mooli",
+        "leaf_characteristics": {
+            "veins": "Pinnate, prominent",
+            "margin": "Entire, slightly undulate",
+            "apex": "Acuminate",
+            "petiole": "1.5 - 2.5 cm"
+        },
+        "medicinal_uses": [
+            "Treatment of snake bites",
+            "Skin diseases",
+            "Respiratory ailments"
+        ],
+        "safety_notes": "Contains aristolochic acid; potentially nephrotoxic and carcinogenic if ingested in large quantities."
+    },
+    "CATHARANTHUS_ROSEUS": {
+        "scientific_name": "Catharanthus roseus",
+        "tamil_name": "Nithyakalyani",
+        "leaf_characteristics": {
+            "veins": "Pinnate, pale green midrib",
+            "margin": "Entire",
+            "apex": "Obtuse to apiculate",
+            "petiole": "1.0 - 1.5 cm"
+        },
+        "medicinal_uses": [
+            "Anti-diabetic properties",
+            "Used in cancer treatment (vincristine, vinblastine)",
+            "High blood pressure management"
+        ],
+        "safety_notes": "Toxic if consumed directly; medicinal extracts must be professionally prepared."
+    },
+    "CHAMAECOUSTUS_CUSPIDATUS": {
+        "scientific_name": "Chamaecostus cuspidatus",
+        "tamil_name": "Insulin Chedi",
+        "leaf_characteristics": {
+            "veins": "Parallel-curving",
+            "margin": "Entire, wavy",
+            "apex": "Cuspidate (pointed tip)",
+            "petiole": "Very short, sheathing"
+        },
+        "medicinal_uses": [
+            "Significant anti-diabetic effect",
+            "Reduces blood sugar levels",
+            "Antioxidant properties"
+        ],
+        "safety_notes": "Should be used as a supplement under medical supervision for diabetes."
+    },
+    "CINNAMOMUM": {
+        "scientific_name": "Cinnamomum verum",
+        "tamil_name": "Ilavangapattai",
+        "leaf_characteristics": {
+            "veins": "3-5 prominent longitudinal veins",
+            "margin": "Entire",
+            "apex": "Acuminate",
+            "petiole": "1.0 - 2.0 cm"
+        },
+        "medicinal_uses": [
+            "Anti-inflammatory",
+            "Digestive aid",
+            "Blood sugar regulation"
+        ],
+        "safety_notes": "Generally safe as a spice; high doses of Cassia cinnamon contains coumarin."
+    },
+    "COLEUS_AMBOINICUS": {
+        "scientific_name": "Coleus amboinicus",
+        "tamil_name": "Karpuravalli",
+        "leaf_characteristics": {
+            "veins": "Reticulate, obscured by thick tissue",
+            "margin": "Crenate to dentate",
+            "apex": "Rounded",
+            "petiole": "1.0 - 3.0 cm, fleshy"
+        },
+        "medicinal_uses": [
+            "Cough and cold relief",
+            "Digestive issues",
+            "Skin infections"
+        ],
+        "safety_notes": "Safe for most; the strong aroma can sometimes cause mild skin irritation."
+    },
+    "ELETTERIA_CARDAMOMUM": {
+        "scientific_name": "Elettaria cardamomum",
+        "tamil_name": "Elakkai",
+        "leaf_characteristics": {
+            "veins": "Parallel",
+            "margin": "Entire",
+            "apex": "Acuminate",
+            "petiole": "Long, sheathing the stem"
+        },
+        "medicinal_uses": [
+            "Digestive stimulant",
+            "Bad breath relief",
+            "Anti-spasmodic"
+        ],
+        "safety_notes": "Generally safe; excessive consumption may trigger gallstone colic."
+    },
+    "ELEPHARIS_MADERAS_PATEUSIS": {
+        "scientific_name": "Blepharis maderaspatensis",
+        "tamil_name": "Elumichai Thulasi",
+        "leaf_characteristics": {
+            "veins": "Pinnate",
+            "margin": "Spinous-dentate",
+            "apex": "Acute",
+            "petiole": "0.5 - 1.0 cm"
+        },
+        "medicinal_uses": [
+            "Wound healing",
+            "Bone fracture healing",
+            "Digestive disorders"
+        ],
+        "safety_notes": "External use is common; internal dose should be controlled."
+    },
+    "FICUS_AURICULATA": {
+        "scientific_name": "Ficus auriculata",
+        "tamil_name": "Pei Atthi",
+        "leaf_characteristics": {
+            "veins": "Prominent palmate-pinnate",
+            "margin": "Dentate to serrate",
+            "apex": "Acute",
+            "petiole": "5.0 - 15.0 cm, long"
+        },
+        "medicinal_uses": [
+            "Dysentery treatment",
+            "Wound healing",
+            "Diabetes management"
+        ],
+        "safety_notes": "Latex can cause skin irritation in sensitive individuals."
+    },
+    "JUSTICIA_ADHATODA": {
+        "scientific_name": "Justicia adhatoda",
+        "tamil_name": "Adhatoda / Aadathodai",
+        "leaf_characteristics": {
+            "veins": "Pinnate, 8-10 pairs",
+            "margin": "Entire",
+            "apex": "Acuminate",
+            "petiole": "2.0 - 4.0 cm"
+        },
+        "medicinal_uses": [
+            "Bronchodilator",
+            "Expectorant for cough",
+            "Fever reduction"
+        ],
+        "safety_notes": "Safe in recommended doses; avoid during pregnancy due to potential uterine stimulant effects."
+    },
+    "MIMOSA_PUDICA": {
+        "scientific_name": "Mimosa pudica",
+        "tamil_name": "Thottalsungi",
+        "leaf_characteristics": {
+            "veins": "Pinnate (leaflets)",
+            "margin": "Entire",
+            "apex": "Acute",
+            "petiole": "Sensitive to touch, long pulvinus"
+        },
+        "medicinal_uses": [
+            "Urogenital disorders",
+            "Piles/Hemorrhoids",
+            "Anti-inflammatory"
+        ],
+        "safety_notes": "Contains mimosine; avoid high internal consumption."
+    },
+    "MYRISTICA_FRAGRANS": {
+        "scientific_name": "Myristica fragrans",
+        "tamil_name": "Jaadhikkai",
+        "leaf_characteristics": {
+            "veins": "Pinnate, 8-11 pairs",
+            "margin": "Entire",
+            "apex": "Acuminate",
+            "petiole": "0.5 - 1.5 cm"
+        },
+        "medicinal_uses": [
+            "Sleep aid (sedative)",
+            "Digestive health",
+            "Pain relief"
+        ],
+        "safety_notes": "Toxic in large doses; can cause hallucinations and cardiac issues (Nutmeg poisoning)."
+    },
+    "ORTHOSIPHON_ARISTATUS": {
+        "scientific_name": "Orthosiphon aristatus",
+        "tamil_name": "Puchai Thulasi / Cat's Whiskers",
+        "leaf_characteristics": {
+            "veins": "Pinnate",
+            "margin": "Serrate",
+            "apex": "Acuminate",
+            "petiole": "0.5 - 1.5 cm"
+        },
+        "medicinal_uses": [
+            "Kidney stone treatment",
+            "Diuretic",
+            "Anti-hypertensive"
+        ],
+        "safety_notes": "Monitor potassium levels during prolonged use due to diuretic effect."
+    },
+    "PERSEA": {
+        "scientific_name": "Persea americana",
+        "tamil_name": "Avo-katto",
+        "leaf_characteristics": {
+            "veins": "Pinnate, prominent midrib",
+            "margin": "Entire",
+            "apex": "Acute to acuminate",
+            "petiole": "2.0 - 5.0 cm"
+        },
+        "medicinal_uses": [
+            "Cholesterol management",
+            "Skin health",
+            "anti-rheumatic"
+        ],
+        "safety_notes": "Leaves contain persin; toxic to many domestic animals."
+    },
+    "PIPER_BETLE": {
+        "scientific_name": "Piper betle",
+        "tamil_name": "Vetrilai",
+        "leaf_characteristics": {
+            "veins": "Palmate, 5-7 veins from base",
+            "margin": "Entire",
+            "apex": "Acuminate",
+            "petiole": "2.0 - 5.0 cm"
+        },
+        "medicinal_uses": [
+            "Digestive aid",
+            "Antiseptic",
+            "Respiratory relief"
+        ],
+        "safety_notes": "Generally safe; avoid excessive chewing with tobacco/lime (oral cancer risk)."
+    },
+    "PIPER_LONGUM": {
+        "scientific_name": "Piper longum",
+        "tamil_name": "Thippili",
+        "leaf_characteristics": {
+            "veins": "5-7 veins from base",
+            "margin": "Entire",
+            "apex": "Acuminate",
+            "petiole": "1.0 - 3.0 cm"
+        },
+        "medicinal_uses": [
+            "Enhanced bioavailability of drugs",
+            "Asthma treatment",
+            "Indigestion"
+        ],
+        "safety_notes": "Avoid in cases of severe inflammation of the stomach."
+    },
+    "SYZYGIUM_AROMATICUM": {
+        "scientific_name": "Syzygium aromaticum",
+        "tamil_name": "Ilavangum (Clove)",
+        "leaf_characteristics": {
+            "veins": "Pinnate, close parallel lateral veins",
+            "margin": "Entire",
+            "apex": "Acute",
+            "petiole": "1.5 - 2.5 cm"
+        },
+        "medicinal_uses": [
+            "Dental analgesic (Eugenol)",
+            "Antimicrobial",
+            "Digestive stimulant"
+        ],
+        "safety_notes": "Undiluted clove oil can cause tissue damage/burns."
+    },
+    "TERMINALIA_BELLIRICA": {
+        "scientific_name": "Terminalia bellirica",
+        "tamil_name": "Thandrikai",
+        "leaf_characteristics": {
+            "veins": "Pinnate, 6-9 pairs",
+            "margin": "Entire",
+            "apex": "Acute to rounded",
+            "petiole": "2.0 - 10.0 cm"
+        },
+        "medicinal_uses": [
+            "Part of Triphala",
+            "Laxative",
+            "Immunity booster"
+        ],
+        "safety_notes": "Large doses may cause excessive bowel movement."
+    }
+}

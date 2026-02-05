@@ -1,0 +1,35 @@
+============================================================
+INFERENCE EFFICIENCY EVALUATION REPORT
+============================================================
+
+Model Size:
+  Total Size: 76.31 MB
+  Parameters: 19,851,617
+  Trainable: 19,851,617
+
+Computational Complexity:
+  FLOPs: 2.694G
+  GFLOPs: 2.69
+  MACs: 2.69 G
+
+Latency (ms):
+  Mean: 19.13
+  Std: 2.85
+  Min: 17.95
+  Max: 37.11
+  Median: 18.59
+  P95: 19.82
+  P99: 37.06
+
+Throughput (FPS):
+  Batch Size 1: 53.53
+  Batch Size 2: 106.33
+  Batch Size 4: 208.66
+  Batch Size 8: 421.95
+  Batch Size 16: 896.75
+  Batch Size 32: 1145.13
+
+Memory Usage:
+  GPU Allocated: 86.12 MB
+  GPU Peak: 93.39 MB
+  GPU Inference: 0.57 MB

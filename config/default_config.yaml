@@ -1,0 +1,134 @@
+# Multi-Teacher Knowledge Distillation Configuration
+
+# Dataset Configuration
+dataset:
+  root_dir: "D:/srinithi/New folder/dataset"
+  annotations_file: "D:/srinithi/New folder/dataset/annotations.json"
+  train_dir: "D:/srinithi/New folder/dataset/images/train"
+  val_dir: "D:/srinithi/New folder/dataset/images/val"
+  num_classes: 17
+  image_size: 224
+  
+# Teacher Models Configuration
+teachers:
+  yolov9_seg:
+    enabled: true
+    model_name: "yolov9-seg"
+    pretrained: true
+    weight: 1.0
+    feature_layers: ["P3", "P4", "P5"]  # Multi-scale features
+    
+  convnext:
+    enabled: true
+    model_name: "convnext_small"
+    pretrained: true
+    weight: 1.0
+    feature_layers: [1, 2, 3]  # Early, middle, deep stages
+    
+  swin_transformer:
+    enabled: true
+    model_name: "swin_tiny_patch4_window7_224"
+    pretrained: true
+    weight: 1.0
+    feature_layers: [1, 2, 3]  # Hierarchical features
+
+# Student Model Configuration
+student:
+  model_name: "tf_efficientnetv2_s"
+  pretrained: true
+  num_classes: 17
+  feature_layers: [2, 4, 6]  # Blocks to extract features from
+  dropout: 0.2
+
+# Training Configuration
+training:
+  epochs: 100
+  batch_size: 32
+  num_workers: 4
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  warmup_epochs: 5
+  
+  # Mixed Precision Training
+  use_amp: true
+  
+  # Gradient Accumulation
+  gradient_accumulation_steps: 1
+  
+  # Learning Rate Scheduler
+  scheduler:
+    type: "cosine"  # cosine, step, plateau
+    min_lr: 0.00001
+    
+  # Early Stopping
+  early_stopping:
+    enabled: true
+    patience: 15
+    min_delta: 0.001
+
+# Distillation Loss Configuration
+distillation:
+  # Temperature for soft-logit distillation
+  temperature: 4.0
+  
+  # Loss weights
+  loss_weights:
+    hard_label: 0.3          # Cross-entropy with ground truth
+    soft_logit: 0.3          # KL divergence from teacher ensemble
+    attention: 0.2           # Mask-guided attention from YOLOv9-Seg
+    feature_alignment: 0.2   # Multi-layer feature matching
+    
+  # Feature alignment configuration
+  feature_alignment:
+    loss_type: "mse"  # mse, cosine, l1
+    normalize: true
+    
+  # Attention distillation configuration
+  attention_distillation:
+    use_segmentation_masks: true
+    mask_threshold: 0.5
+    spatial_weight: 2.0  # Weight for object regions
+
+# Data Augmentation
+augmentation:
+  train:
+    random_resized_crop: true
+    horizontal_flip: 0.5
+    vertical_flip: 0.0
+    color_jitter:
+      brightness: 0.2
+      contrast: 0.2
+      saturation: 0.2
+      hue: 0.1
+    random_rotation: 15
+    random_erasing: 0.2
+    
+  val:
+    resize: 256
+    center_crop: 224
+
+# Hardware Configuration
+hardware:
+  device: "cuda"  # cuda, cpu
+  gpu_ids: [0]
+  pin_memory: true
+  benchmark: true
+
+# Logging & Checkpointing
+logging:
+  log_dir: "logs"
+  tensorboard: true
+  log_interval: 10  # Log every N batches
+  
+checkpoint:
+  save_dir: "checkpoints"
+  save_best: true
+  save_last: true
+  save_interval: 5  # Save every N epochs
+
+# Evaluation Configuration
+evaluation:
+  metrics: ["accuracy", "top5_accuracy", "latency", "flops"]
+  export_onnx: true
+  onnx_path: "exports/student_model.onnx"
+  benchmark_iterations: 100

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedKD-Net | Medicinal Plant Detection</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <span class="logo-icon">🌿</span> MedKD-Net Prototype
+        </div>
+        <div class="nav-links">
+            <span id="connection-status" class="status-badge connected">Live Inference Ready</span>
+        </div>
+    </nav>
+
+    <main class="container">
+        <!-- Detection Section -->
+        <section class="detection-grid">
+            <div class="camera-card">
+                <div class="card-header">
+                    <h3>Live Detection Stream</h3>
+                    <div class="performance-stats">
+                        <span id="fps-display">FPS: 0</span>
+                        <span id="latency-display">Latency: 0ms</span>
+                    </div>
+                </div>
+                <div class="viewport-container">
+                    <video id="webcam" autoplay playsinline muted></video>
+                    <canvas id="overlay"></canvas>
+                    <div id="loading-overlay" class="hidden">
+                        <div class="loader"></div>
+                    </div>
+                </div>
+                <div class="controls">
+                    <button id="start-btn" class="btn btn-primary">Start Camera</button>
+                    <button id="stop-btn" class="btn btn-secondary">Stop Camera</button>
+                    <label for="image-upload" class="btn btn-amber">
+                        Upload Image
+                        <input type="file" id="image-upload" accept="image/*" hidden>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Prediction Results -->
+            <div class="results-sidebar">
+                <div class="result-card main-prediction">
+                    <div class="card-header">
+                        <h3>Detection Result</h3>
+                    </div>
+                    <div class="prediction-body">
+                        <h2 id="predicted-name">Awaiting Input...</h2>
+                        <div class="confidence-meter">
+                            <div class="meter-label">Confidence: <span id="confidence-value">0%</span></div>
+                            <div class="meter-bar-bg">
+                                <div id="meter-bar-fill" class="meter-bar-fill" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="result-card distribution-card">
+                    <div class="card-header">
+                        <h3>Top-3 Predictions</h3>
+                    </div>
+                    <div id="top-ranks" class="top-ranks">
+                        <!-- Populated by JS -->
+                        <div class="empty-state">No predictions yet</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Metadata Section -->
+        <section id="metadata-section" class="metadata-grid hidden">
+            <div class="metadata-card main-info">
+                <div class="card-header">
+                    <h3>Botanical Profile</h3>
+                </div>
+                <div class="metadata-content">
+                    <div class="info-row">
+                        <span class="label">Scientific Name</span>
+                        <span id="scientific-name" class="value">-</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="label">Tamil Name</span>
+                        <span id="tamil-name" class="value">-</span>
+                    </div>
+                    
+                    <div class="tabs">
+                        <div class="tab-header">
+                            <button class="tab-btn active" data-tab="morphology">Leaf Morphology</button>
+                            <button class="tab-btn" data-tab="medicinal">Medicinal Uses</button>
+                        </div>
+                        <div class="tab-content">
+                            <div id="morphology" class="tab-pane active">
+                                <ul class="descriptor-list">
+                                    <li><strong>Veins:</strong> <span id="meta-veins"></span></li>
+                                    <li><strong>Margin:</strong> <span id="meta-margin"></span></li>
+                                    <li><strong>Apex:</strong> <span id="meta-apex"></span></li>
+                                    <li><strong>Petiole:</strong> <span id="meta-petiole"></span></li>
+                                </ul>
+                            </div>
+                            <div id="medicinal" class="tab-pane">
+                                <ul id="meta-uses" class="uses-list">
+                                    <!-- Populated by JS -->
+                                </ul>
+                                <div class="safety-box">
+                                    <strong>Safety Warning:</strong>
+                                    <p id="meta-safety"></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 Medicinal Plant Identification Prototype | Drone-Ready Deployment</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>

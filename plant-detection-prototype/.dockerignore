@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+.git
+.gitignore
+.vscode
+.idea
+venv
+env
+*.pth
+!checkpoints/best_model.pth
+data/
+dataset/
+logs/
+README.md
+Dockerfile
+.dockerignore
