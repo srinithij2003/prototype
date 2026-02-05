@@ -12,7 +12,7 @@ from typing import List, Optional
 
 from .model import MedKDNetPredictor
 
-app = FastAPI(title="Medicinal Plant Detection Prototype")
+app = FastAPI(title="QDoTZ Prototype")
 
 # Enable CORS for development
 app.add_middleware(

@@ -1,16 +1,22 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MedKD-Net | Medicinal Plant Detection</title>
+    <title>QDoTZ | Medicinal Plant Detection</title>
     <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="image.png">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap"
+        rel="stylesheet">
 </head>
+
 <body>
     <nav class="navbar">
         <div class="logo">
-            <span class="logo-icon">🌿</span> MedKD-Net Prototype
+            <img src="image.png" alt="QDoTZ Logo" class="logo-img">
+            <span>QDoTZ</span>
         </div>
         <div class="nav-links">
             <span id="connection-status" class="status-badge connected">Live Inference Ready</span>
@@ -77,53 +83,87 @@
         <!-- Metadata Section -->
         <section id="metadata-section" class="metadata-grid hidden">
             <div class="metadata-card main-info">
-                <div class="card-header">
-                    <h3>Botanical Profile</h3>
+                <div class="metadata-header">
+                    <div class="header-main">
+                        <h2 id="scientific-name" class="botanical-title">-</h2>
+                        <span id="tamil-name" class="tamil-badge">-</span>
+                    </div>
                 </div>
-                <div class="metadata-content">
-                    <div class="info-row">
-                        <span class="label">Scientific Name</span>
-                        <span id="scientific-name" class="value">-</span>
-                    </div>
-                    <div class="info-row">
-                        <span class="label">Tamil Name</span>
-                        <span id="tamil-name" class="value">-</span>
-                    </div>
-                    
-                    <div class="tabs">
-                        <div class="tab-header">
-                            <button class="tab-btn active" data-tab="morphology">Leaf Morphology</button>
-                            <button class="tab-btn" data-tab="medicinal">Medicinal Uses</button>
-                        </div>
-                        <div class="tab-content">
-                            <div id="morphology" class="tab-pane active">
-                                <ul class="descriptor-list">
-                                    <li><strong>Veins:</strong> <span id="meta-veins"></span></li>
-                                    <li><strong>Margin:</strong> <span id="meta-margin"></span></li>
-                                    <li><strong>Apex:</strong> <span id="meta-apex"></span></li>
-                                    <li><strong>Petiole:</strong> <span id="meta-petiole"></span></li>
-                                </ul>
+
+                <div class="metadata-layout">
+                    <div class="characteristics-panel">
+                        <div class="section-title">Leaf Characteristics</div>
+                        <div class="char-grid">
+                            <div class="char-item">
+                                <span class="char-label">Veins</span>
+                                <span id="meta-veins" class="char-value"></span>
                             </div>
-                            <div id="medicinal" class="tab-pane">
-                                <ul id="meta-uses" class="uses-list">
-                                    <!-- Populated by JS -->
-                                </ul>
-                                <div class="safety-box">
-                                    <strong>Safety Warning:</strong>
-                                    <p id="meta-safety"></p>
-                                </div>
+                            <div class="char-item">
+                                <span class="char-label">Margin</span>
+                                <span id="meta-margin" class="char-value"></span>
+                            </div>
+                            <div class="char-item">
+                                <span class="char-label">Apex</span>
+                                <span id="meta-apex" class="char-value"></span>
+                            </div>
+                            <div class="char-item">
+                                <span class="char-label">Petiole</span>
+                                <span id="meta-petiole" class="char-value"></span>
                             </div>
                         </div>
                     </div>
+
+                    <div class="medical-panel">
+                        <div class="section-title">Therapeutic Profile</div>
+                        <ul id="meta-uses" class="uses-list">
+                            <!-- Populated by JS -->
+                        </ul>
+                        <div class="safety-box">
+                            <div class="safety-header">
+                                <span class="safety-icon">⚠️</span>
+                                <strong>Safety Protocol</strong>
+                            </div>
+                            <p id="meta-safety"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Detection History Section -->
+        <section class="history-section">
+            <div class="history-card">
+                <div class="card-header history-header">
+                    <h3>Detection History Log</h3>
+                    <button id="clear-history-btn" class="btn btn-sm btn-outline-white">Clear Logs</button>
+                </div>
+                <div class="history-table-container">
+                    <table id="history-table">
+                        <thead>
+                            <tr>
+                                <th>Visual</th>
+                                <th>Species Identity</th>
+                                <th>Observations (Count)</th>
+                                <th>Last Detected</th>
+                            </tr>
+                        </thead>
+                        <tbody id="history-body">
+                            <!-- Populated by JS -->
+                            <tr class="empty-history">
+                                <td colspan="4">No historical records available</td>
+                            </tr>
+                        </tbody>
+                    </table>
                 </div>
             </div>
         </section>
     </main>
 
     <footer class="footer">
-        <p>&copy; 2026 Medicinal Plant Identification Prototype | Drone-Ready Deployment</p>
+        <p>&copy; 2026 QDoTZ Prototype | Ready To Deploy</p>
     </footer>
 
     <script src="app.js"></script>
 </body>
+
 </html>
