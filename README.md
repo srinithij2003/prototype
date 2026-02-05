@@ -247,6 +247,8 @@ Typical performance improvements with multi-teacher distillation:
 - **Latency**: <50% of slowest teacher
 - **Model Size**: <30MB for deployment
 - **Efficiency**: Maintains student's computational efficiency
+- <img width="943" height="1192" alt="image" src="https://github.com/user-attachments/assets/bf6fe561-5429-4a66-bb0e-f91b4b8b51c2" />
+
 
 ## 🛠️ Troubleshooting
 
