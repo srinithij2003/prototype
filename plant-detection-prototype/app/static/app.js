@@ -108,22 +108,41 @@ function stopCamera() {
     }
 }
 
-// Detection logic
-async function startDetectionLoop() {
-    if (!isDetecting) return;
+// Video metadata readiness
+webcam.onloadedmetadata = () => {
+    resizeCanvas();
+};
 
+// Detection logic
+let detectionLoopRunning = false;
+
+async function startDetectionLoop() {
+    if (detectionLoopRunning) return;
+    detectionLoopRunning = true;
+
+    // Use a persistent temporary canvas for capture
     const canvasTmp = document.createElement('canvas');
-    canvasTmp.width = webcam.videoWidth;
-    canvasTmp.height = webcam.videoHeight;
     const ctxTmp = canvasTmp.getContext('2d');
 
     while (isDetecting) {
+        // Ensure webcam is actually ready with dimensions
+        if (webcam.videoWidth === 0 || webcam.videoHeight === 0) {
+            await new Promise(r => setTimeout(r, 100));
+            continue;
+        }
+
+        // Match dimensions if changed (e.g., first frame)
+        if (canvasTmp.width !== webcam.videoWidth) {
+            canvasTmp.width = webcam.videoWidth;
+            canvasTmp.height = webcam.videoHeight;
+        }
+
         const startTime = Date.now();
 
         // Capture frame
         ctxTmp.drawImage(webcam, 0, 0);
         const base64Img = canvasTmp.toDataURL('image/jpeg', 0.8);
-        currentCapture = base64Img; // Set BEFORE updateUI
+        currentCapture = base64Img;
 
         try {
             const response = await fetch('/detect', {
@@ -131,23 +150,34 @@ async function startDetectionLoop() {
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ image: base64Img })
             });
+
+            if (!response.ok) throw new Error("Server responded with error");
+
             const data = await response.json();
 
-            updateUI(data);
-            drawOverlay(data);
+            // Only update if we are still in detecting mode
+            if (isDetecting) {
+                updateUI(data);
+                drawOverlay(data);
 
-            // Calculate FPS and Latency
-            const endTime = Date.now();
-            const fps = Math.round(1000 / (endTime - startTime));
-            fpsDisplay.textContent = `FPS: ${fps}`;
-            latencyDisplay.textContent = `Latency: ${data.inference_latency_ms}ms`;
+                // Calculate FPS and Latency
+                const endTime = Date.now();
+                const totalTime = endTime - startTime;
+                const fps = Math.round(1000 / totalTime);
+                fpsDisplay.textContent = `FPS: ${fps}`;
+                latencyDisplay.textContent = `Latency: ${data.inference_latency_ms}ms`;
+            }
 
         } catch (err) {
             console.error("Detection error:", err);
+            // Throttle on error to avoid spam
+            await new Promise(r => setTimeout(r, 1000));
         }
 
         await new Promise(r => setTimeout(r, detectionInterval));
     }
+
+    detectionLoopRunning = false;
 }
 
 function updateUI(data) {
